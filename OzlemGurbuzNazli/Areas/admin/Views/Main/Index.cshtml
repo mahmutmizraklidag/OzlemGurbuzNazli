@@ -1,4 +1,5 @@
-﻿@{
+﻿@model IEnumerable<ContactForm>
+@{
     ViewData["Title"] = "Dashboard";
 }
 
@@ -162,22 +163,19 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>
-                                    <div class="fw-bold">Ahmet Yılmaz</div>
-                                    <small class="text-muted">ahmet@gmail.com</small>
-                                </td>
-                                <td><span class="badge bg-light text-dark border">Teklif Talebi</span></td>
-                                <td class="text-end small text-muted">Bugün, 14:20</td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="fw-bold">Björn Coffee</div>
-                                    <small class="text-muted">info@bjorn.com</small>
-                                </td>
-                                <td><span class="badge bg-light text-dark border">Genel İletişim</span></td>
-                                <td class="text-end small text-muted">Dün, 09:15</td>
-                            </tr>
+                            @foreach(var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">@item.Name</div>
+                                        <small class="text-muted">@item.Email</small>
+                                    </td>
+                                    <td><span class="badge bg-light text-dark border">@item.Subject</span></td>
+                                    <td class="text-end small text-muted">@item.CreateDate</td>
+                                </tr>
+                            }
+                          
+                           
                         </tbody>
                     </table>
                 </div>
