@@ -147,6 +147,7 @@
                         <th class="ps-4">Görsel</th>
                         <th>Hizmet Tanımı</th>
                         <th>Vitrin Durumu</th>
+                        <th>SSS</th>
                         <th>URL Yapısı</th>
                         <th class="text-end pe-4">Yönetim</th>
                     </tr>
@@ -184,6 +185,11 @@
                                         <i class="bi bi-x-circle-fill me-2"></i> Gizli
                                     </span>
                                 }
+                            </td>
+                            <td>
+                                <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3">
+                                    @item.Faqs.Count SSS
+                                </span>
                             </td>
                             <td>
                                 <code class="small text-primary">/@item.Slug</code>

@@ -1,0 +1,215 @@
+﻿  <!-- Preloader Start -->
+<div id="preloader" class="preloader">
+    <div class="animation-preloader">
+        <div class="spinner">
+        </div>
+        <div class="txt-loading">
+            <span data-text-preloader="Uzm. " class="letters-loading">
+                Uzm. 
+            </span>
+            <span data-text-preloader=" Dr. " class="letters-loading">
+                Dr.
+            </span>
+            <span data-text-preloader="Özlem " class="letters-loading">
+                Özlem
+            </span>
+            <span data-text-preloader="Gürbüz" class="letters-loading">
+                Gürbüz
+            </span>
+            <span data-text-preloader="Nazlı" class="letters-loading">
+                Nazlı
+            </span>
+          
+        </div>
+        <p class="text-center">Yükleniyor...</p>
+    </div>
+    <div class="loader">
+        <div class="row">
+            <div class="col-3 loader-section section-left">
+                <div class="bg"></div>
+            </div>
+            <div class="col-3 loader-section section-left">
+                <div class="bg"></div>
+            </div>
+            <div class="col-3 loader-section section-right">
+                <div class="bg"></div>
+            </div>
+            <div class="col-3 loader-section section-right">
+                <div class="bg"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mouse Cursor Start -->
+<div class="mouse-cursor cursor-outer"></div>
+<div class="mouse-cursor cursor-inner"></div>
+
+<!-- Back To Top Start -->
+<button id="back-top" class="back-to-top">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<!-- Offcanvas Area Start -->
+<div class="fix-area">
+    <div class="offcanvas__info">
+        <div class="offcanvas__wrapper">
+            <div class="offcanvas__content">
+                <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
+                    <div class="offcanvas__logo">
+                        <a asp-controller="Home" asp-action="Index">
+                            <img src="@Url.Content("~/img/ozlem-logo-beyaz.png")" alt="logo-img">
+                        </a>
+                    </div>
+                    <div class="offcanvas__close">
+                        <button>
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="text d-none d-xl-block">
+                    Medikal ve kozmetik dermatolojinin kesişim noktasında, cildinizin sağlığını ve doğal estetiğini önceliğimiz yapıyoruz.
+                </p>
+                <div class="mobile-menu fix mb-3"></div>
+                <div class="offcanvas__contact">
+                    <h4>İletişim Bilgileri</h4>
+                    <ul>
+                        <li class="d-flex align-items-center">
+                            <div class="offcanvas__contact-icon">
+                                <i class="fal fa-map-marker-alt"></i>
+                            </div>
+                            <div class="offcanvas__contact-text">
+                                <a target="_blank" href="#">@DataRequestModel.SiteSetting.Address</a>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <div class="offcanvas__contact-icon mr-15">
+                                <i class="fal fa-envelope"></i>
+                            </div>
+                            <div class="offcanvas__contact-text">
+                                <a href="mailto:@DataRequestModel.SiteSetting.Email">
+                                    <span class="mailto:@DataRequestModel.SiteSetting.Email">@DataRequestModel.SiteSetting.Email</span>
+                                </a>
+                            </div>
+                        </li>
+                       
+                        <li class="d-flex align-items-center">
+                            <div class="offcanvas__contact-icon mr-15">
+                                <i class="far fa-phone"></i>
+                            </div>
+                            <div class="offcanvas__contact-text">
+                                <a href="tel:@DataRequestModel.SiteSetting.Phone">@DataRequestModel.SiteSetting.Phone</a>
+                            </div>
+                        </li>
+                    </ul>
+                   
+                    <div class="social-icon d-flex align-items-center">
+                        @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.Facebook))
+                        {
+                            <a href="@DataRequestModel.SiteSetting.Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        }
+                        @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.Twitter))
+                        {
+                            <a href="@DataRequestModel.SiteSetting.Twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+                        }
+                        @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.Instagram))
+                        {
+                            <a href="@DataRequestModel.SiteSetting.Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        }
+                        @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.LinkedIn))
+                        {
+                            <a href="@DataRequestModel.SiteSetting.LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        }
+                        @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.YouTube))
+                        {
+                            <a href="@DataRequestModel.SiteSetting.YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="offcanvas__overlay"></div>
+
+<!-- Header Section Start -->
+<header class="header-section-4 bg-title">
+    <div class="container">
+        <div id="header-sticky" class="header-4">
+            <div class="container">
+                <div class="mega-menu-wrapper">
+                    <div class="header-main">
+                        <div class="header-left">
+                            <div class="logo">
+                                <a asp-controller="Home" asp-action="Index" class="header-logo">
+                                    <img src="@Url.Content("~/img/ozlem-logo-beyaz.png")" alt="logo-img">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="header-right d-flex justify-content-end align-items-center">
+                            <div class="mean__menu-wrapper">
+                                <div class="main-menu">
+                                    <nav id="mobile-menu">
+                                        <ul>
+                                            <li>
+                                                <a class="active" asp-controller="Home" asp-action="Index">
+                                                    Anasayfa
+                                                    
+                                                </a>
+                                               
+                                            </li>
+                                            <li>
+                                                <a class="active" asp-controller="About" asp-action="Index">Hakkımda</a>
+                                            </li>
+                                            <li>
+                                                <a asp-controller="Service" asp-action="Index">
+                                                    Hizmetlerimiz
+                                                   
+                                                </a>
+                                            </li>
+                                            <li class="has-dropdown">
+                                                <a asp-controller="Blog" asp-action="Index">
+                                                    Blog
+                                                   
+                                                </a>
+                                                
+                                            </li>
+                                            <li>
+                                                <a asp-controller="ClinicGallery" asp-action="Index">
+                                                    Klinikte Biz
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a asp-controller="Faq" asp-action="Index">
+                                                    Merak Ettikleriniz
+                                                    
+                                                </a>
+                                                
+                                            </li>
+                                            <li>
+                                                <a asp-controller="Contact" asp-action="Index">İletişim</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="header__hamburger d-block my-auto">
+                                <div class="sidebar__toggle">
+                                    <img src="@Url.Content("~/assets/images/icon/humbargur.svg")" alt="icon">
+                                </div>
+                            </div>
+                        @*     <div class="header-button">
+                                <div class="btn-wrapper">
+                                    <a href="contact.html">
+                                        <span class="theme-btn rounded-1"> GET A QUOTE </span>
+                                    </a>
+                                </div>
+                            </div> *@
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>

@@ -59,6 +59,13 @@
         padding-left: 15px;
         margin-bottom: 25px;
     }
+
+    .faq-row {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 16px;
+        padding: 20px;
+    }
 </style>
 
 <div class="container py-5">
@@ -78,7 +85,10 @@
     </div>
 
     <form asp-action="Create" enctype="multipart/form-data">
-        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 d-none"></div>
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3"></div>
+        }
 
         <ul class="nav nav-pills mb-4 gap-2" id="serviceTab" role="tablist">
             <li class="nav-item">
@@ -89,6 +99,11 @@
             <li class="nav-item">
                 <button class="nav-link shadow-sm" data-bs-toggle="pill" data-bs-target="#seo-info" type="button">
                     <i class="bi bi-google me-2"></i> SEO Yapılandırması
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link shadow-sm" data-bs-toggle="pill" data-bs-target="#faq-info" type="button">
+                    <i class="bi bi-question-circle me-2"></i> SSS
                 </button>
             </li>
         </ul>
@@ -167,6 +182,41 @@
                     </div>
                 </div>
             </div>
+
+            <div class="tab-pane fade" id="faq-info">
+                <div class="card form-card p-4 p-md-5">
+                    <div class="section-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="fw-bold mb-0">Hizmete Bağlı SSS</h5>
+                            <small class="text-muted">Bu hizmet detayında gösterilecek soru-cevapları ekleyin.</small>
+                        </div>
+                        <button type="button" class="btn btn-outline-success rounded-pill px-4" id="addFaqButton">
+                            <i class="bi bi-plus-lg me-2"></i> SSS Ekle
+                        </button>
+                    </div>
+
+                    <div id="faqRows" class="d-grid gap-3">
+                        <div class="faq-row">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <strong class="text-dark">SSS</strong>
+                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill remove-faq">
+                                    <i class="bi bi-trash3 me-1"></i> Kaldır
+                                </button>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label fw-bold">Soru</label>
+                                    <input type="text" name="FaqQuestions" class="form-control" placeholder="Soru metni" />
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label fw-bold">Cevap</label>
+                                    <textarea name="FaqAnswers" class="form-control" rows="4" placeholder="Cevap metni"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="mt-5 d-flex justify-content-end align-items-center gap-3">
@@ -209,6 +259,35 @@
                 placeholder: "Hizmet detaylarını buraya yazın...",
                 buttons: "bold,italic,underline,strikethrough,|,ul,ol,font,fontsize,paragraph,|,image,table,link,|,align,undo,redo,source"
             });
+        });
+
+        const faqRows = document.getElementById("faqRows");
+        const addFaqButton = document.getElementById("addFaqButton");
+
+        addFaqButton.addEventListener("click", function () {
+            const firstRow = faqRows.querySelector(".faq-row");
+            const row = firstRow.cloneNode(true);
+            row.querySelectorAll("input, textarea").forEach(function (field) {
+                field.value = "";
+            });
+            faqRows.appendChild(row);
+        });
+
+        faqRows.addEventListener("click", function (e) {
+            const removeButton = e.target.closest(".remove-faq");
+            if (!removeButton) return;
+
+            const rows = faqRows.querySelectorAll(".faq-row");
+            const row = removeButton.closest(".faq-row");
+
+            if (rows.length === 1) {
+                row.querySelectorAll("input, textarea").forEach(function (field) {
+                    field.value = "";
+                });
+                return;
+            }
+
+            row.remove();
         });
     </script>
     @{

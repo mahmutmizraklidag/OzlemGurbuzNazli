@@ -23,5 +23,6 @@ namespace OzlemGurbuzNazli.Entities
         public string? MetaDescription { get; set; }
         [Display(Name = "Meta-Title")]
         public string? MetaTitle { get; set; }
+        public ICollection<Faq> Faqs { get; set; } = new List<Faq>();
     }
 }

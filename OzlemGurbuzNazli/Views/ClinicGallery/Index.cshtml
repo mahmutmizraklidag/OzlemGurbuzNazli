@@ -1,0 +1,64 @@
+@model IEnumerable<ClinicGalleryItem>
+
+<!-- Breadcumb Section  S T A R T -->
+<div class="breadcumb-section">
+    <div class="breadcumb-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcumb-content">
+                        <h1 class="breadcumb-title">Klinikte Biz</h1>
+                        <ul class="breadcumb-menu">
+                            <li><a asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+                            <li> <i class="fa-solid fa-chevron-right"></i> </li>
+                            <li class="active">Klinikte Biz</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clinic Gallery Section S T A R T -->
+<section class="clinic-gallery-section section-padding fix">
+    <div class="container">
+        <div class="section-title text-center mb-50 mx-660 mx-auto">
+            <div class="subtitle text-center wow fadeInUp" data-wow-delay=".3s">
+                <img src="@Url.Content("~/assets/images/shape/titleShape1_1.png")" alt="icon"> Klinikte Biz <img src="@Url.Content("~/assets/images/shape/titleShape1_2.png")" alt="icon">
+            </div>
+            <h2 class="wow fadeInUp" data-wow-delay=".4s">Kliniğimizden Kareler</h2>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="row g-4 clinic-gallery">
+                @foreach (var item in Model)
+                {
+                    
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 wow fadeInUp" data-wow-delay=".2s">
+                        <a class="clinic-gallery-card img-popup" href="/img/@item.Image" title="@item.Title">
+                            <span class="clinic-gallery-card__image">
+                                <img src="/img/@item.Image" alt="@item.Title">
+                            </span>
+                            <span class="clinic-gallery-card__overlay">
+                                <span class="clinic-gallery-card__icon">
+                                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                                </span>
+                                
+                            </span>
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="clinic-gallery-empty text-center">
+                <i class="fa-regular fa-images"></i>
+                <h3>Galeri Hazırlanıyor</h3>
+                <p>Kliniğimizden fotoğraflar yakında bu sayfada yer alacak.</p>
+            </div>
+        }
+    </div>
+</section>

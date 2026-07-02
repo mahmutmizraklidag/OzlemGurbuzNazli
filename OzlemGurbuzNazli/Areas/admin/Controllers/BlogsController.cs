@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OzlemGurbuzNazli.Data;
 using OzlemGurbuzNazli.Entities;
+using OzlemGurbuzNazli.Tools;
 using OzlemGurbuzNazli.Utils;
 using System;
 using System.Collections.Generic;
@@ -52,6 +53,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
                     return View(blog);
                 }
                 if (Image is not null) blog.Image = await FileHelper.FileLoaderAsync(Image);
+                ApplyAutoSeo(blog);
                 _context.Add(blog);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
@@ -105,6 +107,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
             dbBlog.Keywords = blog.Keywords;
             dbBlog.MetaDescription = blog.MetaDescription;
             dbBlog.MetaTitle = blog.MetaTitle;
+            ApplyAutoSeo(dbBlog);
 
             if (Image is not null)
             {
@@ -159,6 +162,21 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
         private bool BlogExists(int id)
         {
             return _context.Blogs.Any(e => e.Id == id);
+        }
+
+        private static void ApplyAutoSeo(Blog blog)
+        {
+            var metadata = SeoHelper.Generate(
+                blog.Title,
+                blog.Description,
+                new[] { blog.Title, blog.Description },
+                blog.MetaTitle,
+                blog.MetaDescription,
+                blog.Keywords);
+
+            blog.MetaTitle = metadata.Title;
+            blog.MetaDescription = metadata.Description;
+            blog.Keywords = metadata.Keywords;
         }
     }
 }

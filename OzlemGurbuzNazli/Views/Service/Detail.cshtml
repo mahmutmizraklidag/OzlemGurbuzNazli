@@ -1,0 +1,142 @@
+﻿@model Service
+<!-- Breadcumb Section  S T A R T -->
+<div class="breadcumb-section">
+    <div class="breadcumb-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcumb-content">
+                        <h1 class="breadcumb-title">@Model.Title</h1>
+                        <ul class="breadcumb-menu">
+                            <li><a asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+                            <li> <i class="fa-solid fa-chevron-right"></i> </li>
+                            <li class="active">@Model.Title</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Service Details Section    S T A R T -->
+<div class="service-details-section section-padding fix">
+    <div class="container">
+        <div class="service-details-wrapper">
+            <div class="row g-5">
+                <div class="col-12 col-lg-4 order-2 order-lg-1">
+                    <div class="main-sidebar2">
+                        <div class="single-sidebar-widget wow fadeInUp" data-wow-delay=".4s">
+                            <div class="blog-widget-categories">
+                                <ul>
+                                    @foreach (var item in (IEnumerable<Service>)ViewBag.Services)
+                                    {
+                                        <li class="@(item.Id == Model.Id ? "active" : "")">
+                                            <a asp-controller="Service" asp-action="Detail" asp-route-slug="@item.Slug">
+                                                @item.Title <span>
+                                                    <i class="fa-solid fa-plus"></i>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    }
+            </ul>
+        </div>
+    </div>
+    <div class="single-sidebar-widget wow fadeInUp" data-wow-delay=".4s">
+        <div class="contact-info-widget">
+            <h3>Bizimle İletişime Geçin</h3>
+            <div class="icon"><i class="fa-solid fa-phone"></i></div>
+            <h5><a href="tel:@DataRequestModel.SiteSetting.Phone"> @DataRequestModel.SiteSetting.Phone </a></h5>
+        </div>
+    </div>
+</div>
+</div>
+<div class="col-12 col-lg-8 order-1 order-lg-2">
+    <div class="service-details-content">
+        <div class="service-details-thumb img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
+            <img src="/img/@Model.Image" alt="@Model.Title">
+        </div>
+        <h2 class="title">@Model.Title</h2>
+        @Html.Raw(Model.Description)
+        @if (Model.Faqs.Any())
+        {
+            <div class="faq-content style-1 mt-5">
+                <h2 class="title">Sıkça Sorulan Sorular</h2>
+                <div class="faq-accordion">
+                    <div class="accordion" id="serviceFaqAccordion">
+                        @foreach (var faq in Model.Faqs.Select((item, index) => new { item, index }))
+                        {
+                            var collapseId = $"serviceFaq{faq.item.Id}";
+                            <div class="accordion-item mb-3 wow fadeInUp" data-wow-delay=".3s">
+                                <h5 class="accordion-header">
+                                    <button class="accordion-button @(faq.index == 0 ? "" : "collapsed")" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#@collapseId"
+                                            aria-expanded="@(faq.index == 0 ? "true" : "false")" aria-controls="@collapseId">
+                                        @faq.item.Question
+                                    </button>
+                                </h5>
+                                <div id="@collapseId" class="accordion-collapse collapse @(faq.index == 0 ? "show" : "")" data-bs-parent="#serviceFaqAccordion">
+                                    <div class="accordion-body">
+                                        @Html.Raw(faq.item.Answer)
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        @* <p>
+            Lorem Ipsum is simply dummy text of the printing Lorem Ipsum is simply dummy text of the
+            printing .Lorem Ipsum is simply dummy text of the printing.Lorem Ipsum is simply dummy
+            text of the printing Lorem Ipsum is si dummy text of the printing .Lorem Ipsum is simply
+            dummy text of the printing.Lorem Ipsum is simply dummy text of the a printing Lorem
+            Ipsum is simply dummy text of the printing .Lorem
+        </p>
+
+        <ul class="checklist">
+            <li class="mb-2">
+                <i class="fa-sharp fa-solid fa-check"></i><span>
+                Spa category
+                description: A spa is a place where individuals can relax
+            </span>
+        </li>
+        <li class="mb-2">
+            <i class="fa-sharp fa-solid fa-check"></i><span>
+            Rejuvenate, and indulge
+            in various wellness and beauty treatments. It offers a serene
+        </span>
+    </li>
+    <li class="mb-2">
+        <i class="fa-sharp fa-solid fa-check"></i><span>
+        Environment and a wide
+        range of services to promote physical and mental well-being. Services may
+    </span>
+</li>
+<li class="mb-2">
+    <i class="fa-sharp fa-solid fa-check"></i><span>
+    Include massages,
+    facials, body treatments, manicures
+</span>
+</li>
+</ul>
+<p>
+    Lorem Ipsum is simply dummy text of the printing Lorem Ipsum is simply dummy text of the
+    printing .Lorem Ipsum is simply dummy text of the printing.Lorem Ipsum is simply dummy
+    text of the printing Lorem Ipsum is simply dummy text of the printing .Lorem Ipsum is
+    simply dummy text of the printing.
+</p>
+<h2 class="title">The Pampered Palm</h2>
+<p>
+    Lorem Ipsum is simply dummy text of the printing Lorem Ipsum is simply dummy text of the
+    printing .Lorem Ipsum is simply dummy text of the printing.Lorem Ipsum is simply dummy
+    text of the printing Lorem Ipsum is si dummy text of the printing .Lorem Ipsum is simply
+    dummy text of the printing.Lorem Ipsum is simply dummy text of the a printing Lorem
+    Ipsum is simply dummy text of the printing .Lorem
+</p> *@
+    </div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,366 @@
+
+
+.about-wrapper {
+    &.style1 { 
+        .about-content {
+            p {
+                margin-bottom: 20px;
+            }
+    
+            .checklist-wrapper {
+                margin-bottom: 35px;
+            }
+        }
+
+        .about-thumb {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            align-items: center;
+            gap: 30px;
+
+            @include breakpoint (max-md) { 
+               display: flex; 
+               flex-direction: column;
+               justify-content: center;
+               max-width: 400px;
+               margin: 0 auto;
+            }
+
+            .thumb1 {
+                width: 300px;
+                height: 564px;
+                border-radius: 999px;
+                -webkit-border-radius: 999px;
+                -moz-border-radius: 999px;
+                -ms-border-radius: 999px;
+                -o-border-radius: 999px;                
+                @include breakpoint (max-lg) {
+                    width: 100%;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+}
+
+            .thumb2 {
+                width: 300px;
+                height: 564px;
+                border-radius: 999px;
+                -webkit-border-radius: 999px;
+                -moz-border-radius: 999px;
+                -ms-border-radius: 999px;
+                -o-border-radius: 999px;
+
+                @include breakpoint (max-xl) {
+                    width: 100%;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+}
+        }
+
+    }
+
+    &.style2 {
+        .about-thumb {
+            position: relative;
+            .thumb-img { 
+                position: relative;
+                display: flex;
+                gap: 30px;
+                .thumb1 {
+                  position: relative;
+                  width: 100%; 
+                }
+    
+                .thumb2 {
+                  position: relative;
+                  width: 100%;
+                }
+            }
+
+            .aboutThumbContent {
+                position: absolute;
+                background: $white;
+                bottom: 30px;
+                right: 30px;
+                padding: 15px;
+                box-shadow: 0px 5px 60px 0px rgba(0, 0, 0, 0.05);
+                display: flex;
+                gap: 15px;
+                max-width: 370px;
+            }
+        }
+
+        .about-content {
+            p {
+                margin-bottom: 30px;
+                margin-top: 30px;
+            }
+
+            .checklist {
+                margin-bottom: 40px;
+                li {
+                    margin-bottom: 15px;
+                }
+            }
+        }
+    }
+}
+
+.about-showcase {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, rgba(249, 243, 240, 0.86), rgba(255, 255, 255, 0.98) 46%, rgba(249, 243, 240, 0.62));
+
+    &--page {
+        background:
+            linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(249, 243, 240, 0.88));
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 70px;
+        align-items: center;
+
+        &--page {
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        }
+    }
+
+    &__visual {
+        position: relative;
+        min-height: 520px;
+        padding: 22px;
+        border: 1px solid rgba(194, 133, 101, 0.18);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 24px 70px rgba(13, 13, 13, 0.08);
+
+        &--page {
+            transform: translateY(-48px);
+        }
+    }
+
+    &__image {
+        position: relative;
+        height: 100%;
+        min-height: 476px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: $theme-color-2;
+
+        img {
+            width: 100%;
+            height: 100%;
+            min-height: 476px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        &--page {
+            min-height: 560px;
+
+            img {
+                min-height: 560px;
+                object-position: center top;
+            }
+        }
+    }
+
+    &__floating-card {
+        position: absolute;
+        right: 0;
+        bottom: 44px;
+        transform: translateX(34px);
+        max-width: 320px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 20px;
+        border-radius: 8px;
+        background: $white;
+        box-shadow: 0 20px 50px rgba(13, 13, 13, 0.12);
+
+        i {
+            width: 52px;
+            height: 52px;
+            flex: 0 0 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: $white;
+            background: $theme-color;
+            font-size: 20px;
+        }
+
+        span {
+            display: block;
+            color: $text-color;
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        strong {
+            display: block;
+            margin-top: 4px;
+            color: $title-color;
+            font-size: 17px;
+            line-height: 1.25;
+        }
+    }
+
+    &__lead,
+    &__text {
+        margin-top: 24px;
+    }
+
+    &__text {
+        p {
+            margin-bottom: 18px;
+        }
+    }
+
+    &__features {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 34px 0 36px;
+
+        &--page {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    &__feature {
+        min-height: 112px;
+        padding: 22px;
+        border: 1px solid rgba(194, 133, 101, 0.16);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 12px 34px rgba(13, 13, 13, 0.05);
+
+        i {
+            display: block;
+            margin-bottom: 14px;
+            color: $theme-color;
+            font-size: 24px;
+        }
+
+        span {
+            display: block;
+            color: $title-color;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+    }
+
+    &__contact {
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+    }
+
+    &__phone {
+        min-height: 58px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 18px;
+        border: 1px solid rgba(194, 133, 101, 0.26);
+        border-radius: 999px;
+        color: $title-color;
+        font-weight: 700;
+        background: $white;
+
+        i {
+            color: $theme-color;
+        }
+
+        &:hover {
+            color: $theme-color;
+        }
+    }
+
+    @include breakpoint(max-xxl) {
+        &__grid {
+            gap: 48px;
+        }
+
+        &__floating-card {
+            transform: translateX(12px);
+        }
+    }
+
+    @include breakpoint(max-lg) {
+        &__grid,
+        &__grid--page {
+            grid-template-columns: 1fr;
+        }
+
+        &__visual {
+            max-width: 650px;
+            min-height: auto;
+            margin: 0 auto;
+
+            &--page {
+                transform: none;
+            }
+        }
+
+        &__floating-card {
+            right: 22px;
+            transform: none;
+        }
+    }
+
+    @include breakpoint(max-md) {
+        &__visual {
+            padding: 14px;
+        }
+
+        &__image,
+        &__image img,
+        &__image--page,
+        &__image--page img {
+            min-height: 420px;
+        }
+
+
+        &__features,
+        &__features--page {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @include breakpoint(max-sm) {
+        &__image,
+        &__image img,
+        &__image--page,
+        &__image--page img {
+            min-height: 340px;
+        }
+
+
+        &__floating-card {
+            position: relative;
+            right: auto;
+            bottom: auto;
+            max-width: none;
+            margin: -42px 12px 0;
+        }
+
+        &__feature {
+            min-height: auto;
+        }
+    }
+}

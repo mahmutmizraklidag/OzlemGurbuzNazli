@@ -83,6 +83,11 @@
             </div>
 
             <div class="faq-preview-box shadow-sm">
+                <div class="mb-4">
+                    <span class="info-label">Bağlı Hizmet</span>
+                    <div class="question-display">@((Model.Service?.Title) ?? "Hizmet seçilmemiş")</div>
+                </div>
+
                 <div>
                     <span class="info-label">Soru</span>
                     <div class="question-display">@Model.Question</div>

@@ -137,6 +137,39 @@ namespace OzlemGurbuzNazli.Migrations
                     b.ToTable("ContactForms");
                 });
 
+            modelBuilder.Entity("OzlemGurbuzNazli.Entities.ClinicGalleryItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Image")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DisplayOrder");
+
+                    b.ToTable("ClinicGalleryItems");
+                });
+
             modelBuilder.Entity("OzlemGurbuzNazli.Entities.Faq", b =>
                 {
                     b.Property<int>("Id")
@@ -153,7 +186,12 @@ namespace OzlemGurbuzNazli.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("ServiceId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("ServiceId");
 
                     b.ToTable("Faqs");
                 });
@@ -315,6 +353,21 @@ namespace OzlemGurbuzNazli.Migrations
                             Username = "admin",
                             password = "xyz123456"
                         });
+                });
+
+            modelBuilder.Entity("OzlemGurbuzNazli.Entities.Faq", b =>
+                {
+                    b.HasOne("OzlemGurbuzNazli.Entities.Service", "Service")
+                        .WithMany("Faqs")
+                        .HasForeignKey("ServiceId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Service");
+                });
+
+            modelBuilder.Entity("OzlemGurbuzNazli.Entities.Service", b =>
+                {
+                    b.Navigation("Faqs");
                 });
 #pragma warning restore 612, 618
         }

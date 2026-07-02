@@ -1,0 +1,80 @@
+@model IEnumerable<Faq>
+
+<!-- Breadcumb Section  S T A R T -->
+<div class="breadcumb-section">
+    <div class="breadcumb-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcumb-content">
+                        <h1 class="breadcumb-title">SSS</h1>
+                        <ul class="breadcumb-menu">
+                            <li><a asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+                            <li> <i class="fa-solid fa-chevron-right"></i> </li>
+                            <li class="active">SSS</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Faq Section    S T A R T -->
+<div class="faq-section section-padding fix">
+    <div class="container">
+        <div class="row gy-0 gy-md-5 gx-85">
+            <div class="col-xl-6">
+                <div class="faq-content style-1 mt-lg-5 mt-0">
+                    <div class="faq-accordion">
+                        <div class="accordion" id="accordion">
+                            @if (Model.Any())
+                            {
+                                @foreach (var faq in Model.Select((item, index) => new { item, index }))
+                                {
+                                    var collapseId = $"faq{faq.item.Id}";
+                                    <div class="accordion-item mb-3 wow fadeInUp" data-wow-delay=".3s">
+                                        <h5 class="accordion-header">
+                                            <button class="accordion-button @(faq.index == 0 ? "" : "collapsed")" type="button"
+                                                    data-bs-toggle="collapse" data-bs-target="#@collapseId"
+                                                    aria-expanded="@(faq.index == 0 ? "true" : "false")" aria-controls="@collapseId">
+                                                @faq.item.Question
+                                            </button>
+                                        </h5>
+                                        <div id="@collapseId" class="accordion-collapse collapse @(faq.index == 0 ? "show" : "")" data-bs-parent="#accordion">
+                                            <div class="accordion-body">
+                                                @if (faq.item.Service is not null)
+                                                {
+                                                    <div class="mb-2 text-theme-color fw-bold">@faq.item.Service.Title</div>
+                                                }
+                                                @Html.Raw(faq.item.Answer)
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="accordion-item mb-3">
+                                    <h5 class="accordion-header">
+                                        <button class="accordion-button" type="button">
+                                            Henüz sıkça sorulan soru eklenmemiş.
+                                        </button>
+                                    </h5>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6">
+                <div class="faq-visual img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
+                    <div class="faq-visual__image">
+                        <img src="/img/faq.jpg" alt="Sıkça sorulan sorular">
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

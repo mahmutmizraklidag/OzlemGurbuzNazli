@@ -1,0 +1,185 @@
+﻿@model About
+<!-- Breadcumb Section  S T A R T -->
+<div class="breadcumb-section">
+    <div class="breadcumb-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcumb-content">
+                        <h1 class="breadcumb-title">Hakkımda</h1>
+                        <ul class="breadcumb-menu">
+                            <li><a asp-controller="Home" asp-action="Index">Anasayfa </a></li>
+                            <li> <i class="fa-solid fa-chevron-right"></i> </li>
+                            <li class="active">Hakkımda</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About Profile Section  S T A R T -->
+@{
+    var aboutImage = string.IsNullOrWhiteSpace(Model.Image)
+        ? Url.Content("~/assets/images/wcu/wcuThumb1_1.jpg")
+        : Url.Content($"~/img/{Model.Image}");
+}
+<div class="about-showcase about-showcase--page section-padding fix">
+    <div class="container">
+        <div class="about-showcase__grid about-showcase__grid--page">
+            <div class="about-showcase__visual about-showcase__visual--page wow fadeInUp" data-wow-delay=".2s">
+                <div class="about-showcase__image about-showcase__image--page">
+                    <img src="@aboutImage" alt="@Model.Title">
+                </div>
+                @* <div class="about-showcase__floating-card about-showcase__floating-card--page">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    <div>
+                        <span>Güven veren klinik deneyim</span>
+                        <strong>Modern tedavi planları</strong>
+                    </div>
+                </div> *@
+            </div>
+            <div class="about-showcase__content">
+                <div class="section-title">
+                    <div class="subtitle wow fadeInUp" data-wow-delay=".5s">
+                        <img src="assets/images/shape/titleShape1_1.png" alt="icon"> Ben Kimim <img src="assets/images/shape/titleShape1_2.png" alt="icon">
+                    </div>
+                    <h2 class="mt-15 wow fadeInUp" data-wow-delay=".3s">
+                        @Model.Title
+                    </h2>
+                    <div class="about-showcase__text">
+                        @Html.Raw(Model.Description)
+                    </div>
+                </div>
+
+                <div class="about-showcase__features about-showcase__features--page">
+                    <div class="about-showcase__feature">
+                        <i class="fa-solid fa-microscope"></i>
+                        <span>Bilimsel yaklaşım</span>
+                    </div>
+                    <div class="about-showcase__feature">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Doğal estetik hedefi</span>
+                    </div>
+                    <div class="about-showcase__feature">
+                        <i class="fa-solid fa-face-smile"></i>
+                        <span>Kişisel bakım planı</span>
+                    </div>
+                </div>
+
+                <div class="contact-meta about-showcase__contact">
+                    <div class="item">
+                        <a asp-controller="Contact" asp-action="Index" class="theme-btn">
+                            Randevu Alın <i class="fa-regular fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="tel:@DataRequestModel.SiteSetting.Phone" class="about-showcase__phone">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>@DataRequestModel.SiteSetting.Phone</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="services-section section-padding fix bg-theme2">
+    <div class="services-wrapper style2">
+        <div class="container">
+            <div class="section-title text-center mx-850 mx-auto">
+                <div class="subtitle wow fadeInUp" data-wow-delay=".5s">
+                    <img src="assets/images/shape/titleShape1_1.png" alt="icon"> UZMANLIK ALANLARIMIZ <img src="assets/images/shape/titleShape1_2.png" alt="icon">
+                </div>
+                <h2 class="mt-15 wow fadeInUp" data-wow-delay=".3s">
+                    Bilimsel Yaklaşım ve Estetik Dokunuşlarla
+                    Cildinizi Yeniden Keşfedin
+                </h2>
+            </div>
+            <div class="row gy-5 mt-15 d-flex align-items-center">
+                <div class="col-lg-4 d-flex justify-content-center">
+                    <div class="fancy-content-wrapper img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
+                        <div class="fancy-box style1 mb-30">
+                            <div class="fancy-item">
+                                <h4 class=" text-end">Kozmetik Dermatoloji</h4>
+                                <p class="text-end">Dolgu, botoks ve gençlik aşıları ile doğal hatlarınızı koruyun.</p>
+                            </div>
+                            <div class="fancy-item">
+                                <div class="icon expertise-icon">
+                                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fancy-box style1 mb-30">
+                            <div class="fancy-item">
+                                <h4 class=" text-end">Lazer Tedavileri</h4>
+                                <p class="text-end">Leke, damar ve skar tedavilerinde teknolojik çözümler.</p>
+                            </div>
+                            <div class="fancy-item">
+                                <div class="icon expertise-icon">
+                                    <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fancy-box style1">
+                            <div class="fancy-item">
+                                <h4 class=" text-end">Mezoterapi</h4>
+                                <p class="text-end">Cildin ihtiyacı olan vitamin ve mineralleri doğrudan alt tabakaya ulaştırıyoruz.</p>
+                            </div>
+                            <div class="fancy-item">
+                                <div class="icon expertise-icon">
+                                    <i class="fa-solid fa-syringe" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 d-flex justify-content-center">
+                    <div class="services-thumb img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
+                        <img src="/img/facecare.jpg" width="275" height="403" alt="Dr. Özlem Gürbüz Nazlı">
+                        <div class="shape"><img src="assets/images/shape/servicesShape2_1.png" alt="shape"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 d-flex justify-content-center">
+                    <div class="fancy-content-wrapper wow fadeInUp" data-wow-delay=".8s">
+                        <div class="fancy-box style1 mb-30">
+                            <div class="fancy-item">
+                                <div class="icon expertise-icon">
+                                    <i class="fa-solid fa-spa" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <div class="fancy-item">
+                                <h4 class=" text-start">Medikal Cilt Bakımı</h4>
+                                <p class="text-start">Klinik ortamda, profesyonel ürünlerle derinlemesine temizlik ve bakım.</p>
+                            </div>
+                        </div>
+                        <div class="fancy-box style1 mb-30">
+                            <div class="fancy-item">
+                                <div class="icon expertise-icon">
+                                    <i class="fa-solid fa-bandage" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <div class="fancy-item">
+                                <h4 class=" text-start">Akne ve Skar Tedavisi</h4>
+                                <p class="text-start">Akne sorunlarına ve sonrasında kalan izlere kalıcı tıbbi yaklaşımlar.</p>
+                            </div>
+                        </div>
+                        <div class="fancy-box style1 mb-30">
+                            <div class="fancy-item">
+                                <div class="icon expertise-icon">
+                                    <i class="fa-solid fa-weight-scale" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <div class="fancy-item">
+                                <h4 class=" text-start">Bölgesel İncelme</h4>
+                                <p class="text-start">Vücut kontürünü düzenleyen cerrahi olmayan modern yöntemler.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

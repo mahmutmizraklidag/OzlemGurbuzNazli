@@ -1,0 +1,75 @@
+﻿@model Blog 
+<!-- Breadcumb Section  S T A R T -->
+<div class="breadcumb-section">
+    <div class="breadcumb-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcumb-content">
+                        <h1 class="breadcumb-title">@Model.Title</h1>
+                        <ul class="breadcumb-menu">
+                            <li><a asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+                            <li> <i class="fa-solid fa-chevron-right"></i> </li>
+                            <li class="active">@Model.Title</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Blog Details Section    S T A R T -->
+<section class="blog-details-section section-padding fix">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-12 col-lg-12">
+                <div class="blog-details-wrapper">
+                    <div class="blog-details-items wow fadeInUp" data-wow-delay=".2s">
+                        <div class="blog-details-thumb img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
+                            <img src="@Url.Content("~/img/" + Model.Image)" alt="@Model.Title">
+                            <div class="post-date">
+                                <h3>
+                                    @Model.CreatedAt.ToString("dd") <br>
+                                    <span>
+                                        @Model.CreatedAt.ToString("MMM", new System.Globalization.CultureInfo("tr-TR"))
+                                    </span>
+                                    <br>
+                                    <small>
+                                        @Model.CreatedAt.ToString("yyyy")
+                                    </small>
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="blog-details-content">
+                            
+                            <h3>
+                                @Model.Title
+                            </h3>
+                            @Html.Raw(Model.Description)
+                           @*  <p class="mb-3">
+                                Pellentesque egestas rutrum nibh facilisis ultrices. Phasellus in magna ut orci
+                                malesuada the sollicitudin. Aenean faucibus scelerisque convallis. Quisque interdum
+                                mauris id nunc molestie tincidunt erat gravida. Nullam dui libero, mollis ac quam
+                                et, venenatis.
+                            </p>
+                            <p class="mb-5">
+                                Contrary to popular belief Lorem Ipsum is not simply random text It has
+                                roots in a piece of classical literature from 45 BC making it over 2000 years old.
+                                Richard McClintock a Latin professor
+                            </p> *@
+                           
+
+                            
+
+                           
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>

@@ -18,6 +18,7 @@ namespace OzlemGurbuzNazli.Data
         public DbSet<Slider> Sliders { get; set; }
         public DbSet<Blog> Blogs { get; set; }
         public DbSet<Faq> Faqs { get; set; }
+        public DbSet<ClinicGalleryItem> ClinicGalleryItems { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -25,6 +26,14 @@ namespace OzlemGurbuzNazli.Data
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
             base.OnModelCreating(modelBuilder);
 
+            modelBuilder.Entity<Faq>()
+                .HasOne(f => f.Service)
+                .WithMany(s => s.Faqs)
+                .HasForeignKey(f => f.ServiceId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<ClinicGalleryItem>()
+                .HasIndex(x => x.DisplayOrder);
 
             modelBuilder.Entity<User>().HasData(new User
             {

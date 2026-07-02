@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Blog>
+<!-- Breadcumb Section  S T A R T -->
+<div class="breadcumb-section">
+    <div class="breadcumb-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcumb-content">
+                        <h1 class="breadcumb-title">Yazılarım</h1>
+                        <ul class="breadcumb-menu">
+                            <li><a asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+                            <li> <i class="fa-solid fa-chevron-right"></i> </li>
+                            <li class="active">Yazılarım</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Blog Section    S T A R T -->
+<section class="blog-section fix section-padding">
+    <div class="container">
+        <div class="section-title text-center mb-20 mx-660 mx-auto">
+            <div class="subtitle text-center wow fadeInUp" data-wow-delay=".5s">
+                <img src="assets/images/shape/titleShape1_1.png" alt="icon"> Yazılarım <img src="assets/images/shape/titleShape1_2.png" alt="icon">
+            </div>
+           
+        </div>
+
+        <div class="row">
+            @foreach(var item in Model)
+            {
+                <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                    <div class="blog-card-items style3 img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
+                        <div class="blog-image">
+                            <img src="/img/@item.Image" alt="@item.Title">
+                            <img src="/img/@item.Image" alt="@item.Title">
+                        </div>
+                        <div class="blog-content">
+                            <h3><a asp-controller="Blog" asp-action="Detail" asp-route-slug="@item.Slug">@item.Title</a></h3>
+                            <ul>
+                                <li>
+                                    <i class="fa-solid fa-calendar-days"></i> @item.CreatedAt.ToString("dd MMM yyyy", new System.Globalization.CultureInfo("tr-TR"))
+                                </li>
+                                <li>
+                                    <i class="fa-regular fa-user"></i> Özlem Gürbüz Nazlı
+                                </li>
+                            </ul>
+                            <a asp-controller="Blog" asp-action="Detail" asp-route-slug="@item.Slug" class="theme-btn-2">
+                                Devamını Oku...<i class="fa-solid fa-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+           
+         
+        </div>
+    </div>
+</section>

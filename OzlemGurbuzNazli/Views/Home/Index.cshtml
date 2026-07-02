@@ -1,8 +1,730 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomePageViewModel
+@{
+    Layout = null;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!DOCTYPE html>
+<html lang="tr">
+<!--<< Header Area >>-->
+
+<head>
+    <!-- ========== Meta Tags ========== -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="mugli">
+    <meta name="description" content="@ViewData["MetaDescription"]" />
+    <meta name="keywords" content="@ViewData["MetaKeywords"]" />
+    <!-- ======== Page title ============ -->
+    <title>@ViewData["Title"] | Uzm. Dr. Özlem Gürbüz Nazlı</title>
+    <!--<< Favcion >>-->
+    <link rel="shortcut icon" href="assets/images/favicon.png">
+    <!--<< Bootstrap min.css >>-->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <!--<< All Min Css >>-->
+    <link rel="stylesheet" href="assets/css/all.min.css">
+    <!--<< Animate.css >>-->
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <!--<< Magnific popup.css >>-->
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <!--<< MeanMenu.css >>-->
+    <link rel="stylesheet" href="assets/css/meanmenu.css">
+    <!--<< Swiper Bundle.css >>-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <!--<< NiceSelect.css >>-->
+    <link rel="stylesheet" href="assets/css/nice-select.css">
+    <!--<< Main.css >>-->
+    <link rel="stylesheet" href="~/assets/css/main.css" asp-append-version="true">
+</head>
+
+<body>
+
+    <!-- Preloader Start -->
+    <div id="preloader" class="preloader">
+        <div class="animation-preloader">
+            <div class="spinner">
+            </div>
+            <div class="txt-loading">
+                <span data-text-preloader="Uzm. " class="letters-loading">
+                    Uzm.
+                </span>
+                <span data-text-preloader=" Dr. " class="letters-loading">
+                    Dr.
+                </span>
+                <span data-text-preloader="Özlem " class="letters-loading">
+                    Özlem
+                </span>
+                <span data-text-preloader="Gürbüz" class="letters-loading">
+                    Gürbüz
+                </span>
+                <span data-text-preloader="Nazlı" class="letters-loading">
+                    Nazlı
+                </span>
+
+            </div>
+            <p class="text-center">Yükleniyor...</p>
+        </div>
+        <div class="loader">
+            <div class="row">
+                <div class="col-3 loader-section section-left">
+                    <div class="bg"></div>
+                </div>
+                <div class="col-3 loader-section section-left">
+                    <div class="bg"></div>
+                </div>
+                <div class="col-3 loader-section section-right">
+                    <div class="bg"></div>
+                </div>
+                <div class="col-3 loader-section section-right">
+                    <div class="bg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mouse Cursor Start -->
+    <div class="mouse-cursor cursor-outer"></div>
+    <div class="mouse-cursor cursor-inner"></div>
+
+    <!-- Back To Top Start -->
+    <button id="back-top" class="back-to-top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Offcanvas Area Start -->
+    <div class="fix-area">
+        <div class="offcanvas__info">
+            <div class="offcanvas__wrapper">
+                <div class="offcanvas__content">
+                    <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
+                        <div class="offcanvas__logo">
+                            <a asp-controller="Home" asp-action="Index">
+                                <img src="@Url.Content("~/img/ozlem-logo-beyaz.png")" alt="logo-img">
+                            </a>
+                        </div>
+                        <div class="offcanvas__close">
+                            <button>
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-menu fix mb-3"></div>
+                    <div class="offcanvas__contact">
+                        <h4>İletişim Bilgileri</h4>
+                        <ul>
+                            <li class="d-flex align-items-center">
+                                <div class="offcanvas__contact-icon">
+                                    <i class="fal fa-map-marker-alt"></i>
+                                </div>
+                                <div class="offcanvas__contact-text">
+                                    <a target="_blank" href="#">@DataRequestModel.SiteSetting.Address</a>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <div class="offcanvas__contact-icon mr-15">
+                                    <i class="fal fa-envelope"></i>
+                                </div>
+                                <div class="offcanvas__contact-text">
+                                    <a href="mailto:@DataRequestModel.SiteSetting.Email">
+                                        <span class="mailto:@DataRequestModel.SiteSetting.Email">@DataRequestModel.SiteSetting.Email</span>
+                                    </a>
+                                </div>
+                            </li>
+                           
+                            <li class="d-flex align-items-center">
+                                <div class="offcanvas__contact-icon mr-15">
+                                    <i class="far fa-phone"></i>
+                                </div>
+                                <div class="offcanvas__contact-text">
+                                    <a href="tel:@DataRequestModel.SiteSetting.Phone">@DataRequestModel.SiteSetting.Phone</a>
+                                </div>
+                            </li>
+                        </ul>
+                      
+                        <div class="social-icon d-flex align-items-center">
+                            @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.Facebook))
+                            {
+                                <a href="@DataRequestModel.SiteSetting.Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            }
+                            
+                            @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.Instagram))
+                            {
+                                <a href="@DataRequestModel.SiteSetting.Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                            }
+                            
+                            @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.Twitter))
+                            {
+                                <a href="@DataRequestModel.SiteSetting.Twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.YouTube))
+                            {
+                                <a href="@DataRequestModel.SiteSetting.YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.LinkedIn))
+                            {
+                                <a href="@DataRequestModel.SiteSetting.LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                            }
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="offcanvas__overlay"></div>
+
+    <!-- Header Section Start -->
+    <header class="header-section-1">
+        <div class="container">
+            <div class="header-1">
+                <div class="container">
+                    <div class="mega-menu-wrapper bg-white px-3 mt-5">
+                        <div class="header-main">
+                            <div class="header-left">
+                                <div class="logo">
+                                    <a asp-controller="Home" asp-action="Index" class="header-logo">
+                                        <img src="@Url.Content("~/img/ozlem-logo.png")" alt="logo-img">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="header-right d-flex justify-content-end align-items-center">
+                                <div class="mean__menu-wrapper">
+                                    <div class="main-menu">
+                                        <nav id="mobile-menu">
+                                            <ul>
+                                                <li>
+                                                    <a class="active" asp-controller="Home" asp-action="Index">
+                                                        Anasayfa
+                                                        
+                                                    </a>
+                                                   
+                                                </li>
+                                                <li>
+                                                    <a asp-controller="About" asp-action="Index">Hakkımda</a>
+                                                </li>
+                                                <li>
+                                                    <a asp-controller="Service" asp-action="Index">
+                                                        Hizmetlerimiz
+                                                      
+                                                    </a>
+                                                    
+                                                </li>
+                                                <li class="has-dropdown">
+                                                    <a asp-controller="Blog" asp-action="Index">
+                                                        Blog
+                                                      
+                                                    </a>
+                                                  
+                                                </li>
+                                                <li>
+                                                    <a asp-controller="ClinicGallery" asp-action="Index">
+                                                        Klinikte Biz
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a asp-controller="Faq" asp-action="Index">
+                                                        Merak Ettikleriniz
+                                                       
+                                                    </a>
+                                                   
+                                                </li>
+                                                <li>
+                                                    <a asp-controller="Contact" asp-action="Index">İletişim</a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                              @*   <div class="header-button">
+                                    <div class="btn-wrapper">
+                                        <a href="contact.html">
+                                            <span class="theme-btn border-theme bg-transparent text-title mt-2">
+                                                GET A
+                                                QUOTE
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div> *@
+                                <div class="header__hamburger d-block d-xl-none my-auto">
+                                    <div class="sidebar__toggle">
+                                        <i class="fas fa-bars text-dark"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Intro Section  S T A R T -->
+    <div class="intro-section modern-intro-section fix">
+        <div class="intro-wrapper style3 modern-intro-wrapper fix">
+            <div class="container">
+                <div class="intro-content-wrapper style3 modern-intro">
+                    <div class="row align-items-center gy-5">
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="intro-content modern-intro__content">
+                              @*   <span class="modern-intro__eyebrow">Uzm. Dr. Özlem Gürbüz Nazlı</span> *@
+                                <h1>@Model.Sliders.Title</h1>
+                                @if (!string.IsNullOrWhiteSpace(Model.Sliders.Description))
+                                {
+                                    <p class="modern-intro__text">@Model.Sliders.Description</p>
+                                }
+                                else
+                                {
+                                    <p class="modern-intro__text">Cilt sağlığı, medikal estetik ve kişiye özel bakım uygulamalarında doğal, dengeli ve güven veren yaklaşımlar.</p>
+                                }
+
+                                <div class="modern-intro__actions">
+                                    <a asp-controller="Contact" asp-action="Index" class="theme-btn">
+                                        Randevu Alın<i class="fa-regular fa-arrow-right"></i>
+                                    </a>
+                                    <a href="tel:@DataRequestModel.SiteSetting.Phone" class="modern-intro__call">
+                                        <i class="fa-solid fa-phone"></i>
+                                        <span>@DataRequestModel.SiteSetting.Phone</span>
+                                    </a>
+                                </div>
+
+                                <div class="modern-intro__features">
+                                    <div>
+                                        <i class="fa-solid fa-user-doctor"></i>
+                                        <span>Uzman hekim değerlendirmesi</span>
+                                    </div>
+                                    <div>
+                                        <i class="fa-solid fa-sparkles"></i>
+                                        <span>Kişiye özel uygulama planı</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="modern-intro__visual wow fadeInUp" data-wow-delay=".2s">
+                                <div class="modern-intro__image">
+                                    <img src="img/@Model.Sliders.Image" alt="@Model.Sliders.Title">
+                                </div>
+                               @*  <div class="modern-intro__badge modern-intro__badge--top">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                    <span>Online randevu</span>
+                                </div>
+                                <div class="modern-intro__badge modern-intro__badge--bottom">
+                                    <i class="fa-solid fa-shield-heart"></i>
+                                    <span>Güvenli uygulama</span>
+                                </div> *@
+                            </div>
+                        </div>
+                       @*  <div class="col-xl-4">
+                            <div class="intro-counter-box">
+                                <div class="row gy-4 gx-30">
+                                    <div class="col-md-6">
+                                        <div class="conter-box style4" data-tilt data-tilt-max="20">
+                                            <div class="counter-icon">
+                                                <img src="assets/images/icon/counterIcon3_1.svg"
+                                                     alt="icon">
+                                            </div>
+                                            <h2><span class="counter-number">10</span>k+</h2>
+                                            <p>Team member</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="conter-box style4" data-tilt data-tilt-max="15">
+                                            <div class="counter-icon">
+                                                <img src="assets/images/icon/counterIcon3_2.svg"
+                                                     alt="icon">
+                                            </div>
+                                            <h2><span class="counter-number">200</span>+</h2>
+                                            <p>Project Done </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="conter-box style4" data-tilt data-tilt-max="15">
+                                            <div class="counter-icon">
+                                                <img src="assets/images/icon/counterIcon3_3.svg"
+                                                     alt="icon">
+                                            </div>
+                                            <h2><span class="counter-number">20</span>+</h2>
+                                            <p>Client review</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="conter-box style4" data-tilt data-tilt-max="10">
+                                            <div class="counter-icon">
+                                                <img src="assets/images/icon/counterIcon3_4.svg"
+                                                     alt="icon">
+                                            </div>
+                                            <h2><span class="counter-number">900</span>+</h2>
+                                            <p>Winning award</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> *@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Services Section    S T A R T -->
+    <section class="services-section section-padding fix">
+        <div class="container">
+            <div class="section-title text-center mb-20 mx-660 mx-auto">
+                <div class="subtitle text-center wow fadeInUp" data-wow-delay=".5s">
+                    <img src="assets/images/shape/titleShape1_1.png" alt="icon"> Hizmetlerimiz <img src="assets/images/shape/titleShape1_2.png" alt="icon">
+                </div>
+                <h2 class=" text-center mt-15 wow fadeInUp" data-wow-delay=".3s">
+                    Güzelliğinize Uzman Dokunuşu, Sağlığınıza Bilimsel Yaklaşım
+                </h2>
+            </div>
+            <div class="row gy-5 gx-30">
+                @foreach(var item in Model.Services.Take(3))
+                    {
+                    <div class="col-lg-4">
+                        <div class="service-card style3  wow fadeInUp" data-wow-delay=".4s">
+                            <div class="icon"><img src="/img/@item.Image" alt="icon"></div>
+                            <h4><a asp-controller="Service" asp-action="Detail" asp-route-slug="@item.Slug">@item.Title</a></h4>
+                           @*  <p>Lorem ipsum dolor sit ametoi consectetur adipiscing elit de dolor sit amet conse</p> *@
+                            <a asp-controller="Service" asp-action="Detail" asp-route-slug="@item.Slug" class="theme-btn-2 text-theme-color">
+                                Daha Fazla... <i class="fa-sharp fa-solid fa-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                    }
+                
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section    S T A R T -->
+    @{
+        var homeAboutImage = string.IsNullOrWhiteSpace(Model.About.HomeImage)
+            ? Url.Content("~/assets/images/about/aboutThumb2_1.png")
+            : Url.Content($"~/img/{Model.About.HomeImage}");
+    }
+    <section class="about-showcase section-padding fix">
+        <div class="container">
+            <div class="about-showcase__grid">
+                <div class="about-showcase__visual wow fadeInUp" data-wow-delay=".2s">
+                    <div class="about-showcase__image">
+                        <img src="@homeAboutImage" alt="@Model.About.HomeTitle">
+                    </div>
+                    @* <div class="about-showcase__floating-card">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <div>
+                            <span>Dermatoloji ve medikal estetik</span>
+                            <strong>Kişiye özel yaklaşım</strong>
+                        </div>
+                    </div> *@
+                </div>
+                <div class="about-showcase__content">
+                    <div class="section-title">
+                        <div class="subtitle wow fadeInUp" data-wow-delay=".4s">
+                            Hakkımda
+                        </div>
+                        <h2 class="mt-15 wow fadeInUp" data-wow-delay=".2s">
+                            @Model.About.HomeTitle
+                        </h2>
+                        <p class="about-showcase__lead">
+                            @Model.About.HomeDescription
+                        </p>
+                    </div>
+
+                    <div class="about-showcase__features">
+                        <div class="about-showcase__feature">
+                            <i class="fa-solid fa-stethoscope"></i>
+                            <span>Bilimsel değerlendirme</span>
+                        </div>
+                        <div class="about-showcase__feature">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                            <span>Doğal sonuç odağı</span>
+                        </div>
+                    </div>
+
+                    <div class="btn-wrapper">
+                        <a asp-controller="About" asp-action="Index" class="theme-btn">
+                            Daha Fazla...<i class="fa-regular fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+  
+
+    <!-- Before After Section    S T A R T -->
+    <section class="services-section section-padding fix">
+    <div class="before-after-section fix">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="beforeAfter-slide-image">
+                        <div class="img background-img" data-bg-src="assets/images/normal/before.jpg"></div>
+                        <div class="img foreground-img" data-bg-src="assets/images/normal/after.jpg"></div>
+                        <input type="range" min="1" max="100" value="50" class="slider" name="slider" id="slider">
+                        <div class="slider-button"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+   
+
+    <!-- Blog Section    S T A R T -->
+    @if (Model.Blogs != null && Model.Blogs.Any())
+        {
+        <section class="blog-section fix section-padding">
+            <div class="container">
+                <div class="section-title text-center mb-20 mx-660 mx-auto">
+                    <div class="subtitle text-center wow fadeInUp" data-wow-delay=".5s">
+                        <img src="assets/images/shape/titleShape1_1.png" alt="icon"> Son Yazılarım <img src="assets/images/shape/titleShape1_2.png" alt="icon">
+                    </div>
+                    @*  <h2 class=" text-center mt-15 wow fadeInUp" data-wow-delay=".3s">
+                    Turning Back the Clock with Plastic
+                    Surgery
+                </h2> *@
+                </div>
+
+                <div class="row">
+                    @foreach (var item in Model.Blogs)
+                    {
+                        <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+
+                            <div class="blog-card-items style3 img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
+                                <div class="blog-image">
+                                    <img src="/img/@item.Image" alt="@item.Title">
+                                    <img src="/img/@item.Image" alt="@item.Title">
+                                </div>
+                                <div class="blog-content">
+                                    <h3><a asp-controller="Blog" asp-action="Detail" asp-route-slug="@item.Slug">@item.Title</a></h3>
+                                    <ul>
+                                        <li>
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                            @item.CreatedAt.ToString("dd MMM yyyy", new System.Globalization.CultureInfo("tr-TR"))
+                                        </li>
+                                        <li>
+                                            <i class="fa-regular fa-user"></i> Özlem Gürbüz Nazlı
+                                        </li>
+                                    </ul>
+                                    <a asp-controller="Blog" asp-action="Detail" asp-route-slug="@item.Slug" class="theme-btn-2">
+                                        Devamını Gör...<i class="fa-solid fa-arrow-up-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+               
+                </div>
+            </div>
+        </section>
+        }
+        
+       
+
+
+    @{
+        var sitePhone = DataRequestModel.SiteSetting.Phone ?? string.Empty;
+        var siteEmail = DataRequestModel.SiteSetting.Email ?? string.Empty;
+        var siteInstagram = DataRequestModel.SiteSetting.Instagram ?? string.Empty;
+        var whatsappNumber = new string(sitePhone.Where(char.IsDigit).ToArray());
+
+        if (whatsappNumber.StartsWith("0"))
+        {
+            whatsappNumber = $"90{whatsappNumber.Substring(1)}";
+        }
+    }
+
+    <nav class="mobile-contact-menu" aria-label="Mobil hızlı iletişim">
+        <a class="mobile-contact-menu__item" href="tel:@sitePhone" aria-label="Telefon ile ara">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a class="mobile-contact-menu__item" href="mailto:@siteEmail" aria-label="E-posta gönder">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a class="mobile-contact-menu__item" href="https://wa.me/@whatsappNumber" target="_blank" rel="noopener" aria-label="WhatsApp ile yaz">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        @if (!string.IsNullOrWhiteSpace(siteInstagram))
+        {
+            <a class="mobile-contact-menu__item" href="@siteInstagram" target="_blank" rel="noopener" aria-label="Instagram hesabını aç">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        }
+    </nav>
+
+    <!-- Footer Section    S T A R T -->
+    <footer class="footer-section  position-relative fix bg-theme2">
+        <div class="footer-thumb3"><img src="assets/images/normal/footerThumb3_1.png" alt="thumb"></div>
+        <div class="footer-widgets-wrapper style3">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                        <div class="single-footer-widget">
+                            <div class="widget-head">
+                                <a asp-controller="Home" asp-action="Index">
+                                    <img src="@Url.Content("~/img/ozlem-logo.png")" alt="logo-img">
+                                </a>
+                            </div>
+                            <div class="footer-content">
+                                <p>Medikal ve kozmetik dermatolojinin kesişim noktasında, cildinizin sağlığını ve doğal estetiğini önceliğimiz yapıyoruz.</p>
+                              
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".4s">
+                        <div class="single-footer-widget">
+                            <div class="widget-head">
+                                <h3>Bize Ulaşın</h3>
+                            </div>
+                            <div class="footer-content style2">
+                                <div class="item">
+                                    <p>Adres:</p>
+                                    <h4>@DataRequestModel.SiteSetting.Address</h4>
+                                </div>
+                                <div class="item">
+                                    <p>Telefon</p>
+                                    <h4>@DataRequestModel.SiteSetting.Phone</h4>
+                                </div>
+                                <div class="item">
+                                    <p>E-Mail</p>
+                                    <h4 style="text-transform:unset !important">
+                                        @DataRequestModel.SiteSetting.Email.ToLower()
+                                    </h4></div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                    <div class="col-xl-3 col-lg-4 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".6s">
+                        <div class="single-footer-widget">
+                            <div class="widget-head">
+                                <h3>Hızlı Linkler</h3>
+                            </div>
+                            <ul class="list-area">
+                                <li>
+                                    <a asp-controller="About" asp-action="Index">Hakkımda</a>
+                                </li>
+                                <li>
+                                    <a asp-controller="Service" asp-action="">Hizmetler</a>
+                                </li>
+                                <li>
+                                    <a asp-controller="Blog" asp-action="Index">Blog</a>
+                                </li>
+                                <li>
+                                    <a asp-controller="ClinicGallery" asp-action="Index">
+                                        Klinikte Biz
+                                    </a>
+                                </li>
+                                
+                                <li>
+                                    <a asp-controller="Faq" asp-action="Index">SSS</a>
+                                </li>
+                                <li>
+                                    <a asp-controller="Contact" asp-action="Index">İletişim</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".8s">
+                        <div class="single-footer-widget">
+                            <div class="widget-head">
+                                <h3>Bizi Takip Edin</h3>
+                            </div>
+                            <div class="footer-content">
+                                
+                                <div class="social-icon d-flex align-items-center">
+                                    @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.Facebook))
+                                    {
+                                        <a href="@DataRequestModel.SiteSetting.Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.Twitter))
+                                    {
+                                        <a href="@DataRequestModel.SiteSetting.Twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.LinkedIn))
+                                    {
+                                        <a href="@DataRequestModel.SiteSetting.LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.YouTube))
+                                    {
+                                        <a href="@DataRequestModel.SiteSetting.YouTube" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(DataRequestModel.SiteSetting.Instagram))
+                                    {
+                                        <a href="@DataRequestModel.SiteSetting.Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                                    }
+
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom style3">
+            <div class="container">
+                <div class="footer-wrapper d-flex align-items-center justify-content-between">
+                    <p class="wow fadeInLeft" data-wow-delay=".3s">
+                        
+                        © <a class="text-white" href="https://www.ideiocreative.com" target="_blank">İdeio Creative</a> 2026 | All Rights Reserved
+                    </p>
+                   @*  <ul class="wow fadeInRight" data-wow-delay=".5s">
+                        <li>
+                            <a href="contact.html">
+                                Terms & Condition
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html">
+                                Privacy Policy
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html">
+                                Contact Us
+                            </a>
+                        </li>
+                    </ul> *@
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!--<< All JS Plugins >>-->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <!--<< Bootstrap Js >>-->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <!--<< Waypoints Js >>-->
+    <script src="assets/js/jquery.waypoints.js"></script>
+    <!--<< Counterup Js >>-->
+    <script src="assets/js/jquery.counterup.min.js"></script>
+    <!--<< Viewport Js >>-->
+    <script src="assets/js/viewport.jquery.js"></script>
+    <!--<< Tilt Js >>-->
+    <script src="assets/js/tilt.min.js"></script>
+    <!--<< Swiper Slider Js >>-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!--<< MeanMenu Js >>-->
+    <script src="assets/js/jquery.meanmenu.min.js"></script>
+    <!--<< Magnific popup Js >>-->
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <!--<< Wow Animation Js >>-->
+    <script src="assets/js/wow.min.js"></script>
+    <!--<< NIce Select Js >>-->
+    <script src="assets/js/nice-select.min.js"></script>
+    <!--<< Main.js >>-->
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

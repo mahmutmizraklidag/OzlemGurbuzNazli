@@ -24,7 +24,10 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
         // GET: admin/Faqs
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Faqs.ToListAsync());
+            return View(await _context.Faqs
+                .Include(f => f.Service)
+                .Where(f => f.ServiceId == null)
+                .ToListAsync());
         }
 
         // GET: admin/Faqs/Details/5
@@ -36,6 +39,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
             }
 
             var faq = await _context.Faqs
+                .Include(f => f.Service)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (faq == null)
             {
@@ -48,6 +52,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
         // GET: admin/Faqs/Create
         public IActionResult Create()
         {
+            ViewData["ServiceId"] = new SelectList(_context.Services.OrderBy(s => s.Title), "Id", "Title");
             return View();
         }
 
@@ -56,7 +61,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Question,Answer")] Faq faq)
+        public async Task<IActionResult> Create([Bind("Id,Question,Answer,ServiceId")] Faq faq)
         {
             if (ModelState.IsValid)
             {
@@ -64,6 +69,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction("Index", "Faqs", new { area = "Admin" });
             }
+            ViewData["ServiceId"] = new SelectList(_context.Services.OrderBy(s => s.Title), "Id", "Title", faq.ServiceId);
             return View(faq);
         }
 
@@ -80,6 +86,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
             {
                 return NotFound();
             }
+            ViewData["ServiceId"] = new SelectList(_context.Services.OrderBy(s => s.Title), "Id", "Title", faq.ServiceId);
             return View(faq);
         }
 
@@ -88,7 +95,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Question,Answer")] Faq faq)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Question,Answer,ServiceId")] Faq faq)
         {
             if (id != faq.Id)
             {
@@ -115,6 +122,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
                 }
                 return RedirectToAction("Index", "Faqs", new { area = "Admin" });
             }
+            ViewData["ServiceId"] = new SelectList(_context.Services.OrderBy(s => s.Title), "Id", "Title", faq.ServiceId);
             return View(faq);
         }
 
@@ -127,6 +135,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
             }
 
             var faq = await _context.Faqs
+                .Include(f => f.Service)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (faq == null)
             {

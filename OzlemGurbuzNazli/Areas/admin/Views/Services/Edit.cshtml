@@ -58,6 +58,40 @@
         height: 1.5em;
         cursor: pointer;
     }
+
+    .faq-row {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 16px;
+        padding: 20px;
+    }
+
+    .faq-existing {
+        background: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 14px;
+        padding: 16px;
+    }
+
+    .faq-existing.marked-delete {
+        background: #fff5f5;
+        border-color: rgba(220, 53, 69, 0.35);
+        opacity: 0.75;
+    }
+
+    .faq-edit-fields {
+        display: none;
+        margin-top: 16px;
+    }
+
+    .faq-existing.editing .faq-edit-fields {
+        display: block;
+    }
+
+    .faq-existing.editing .faq-summary {
+        border-bottom: 1px solid #e9ecef;
+        padding-bottom: 12px;
+    }
 </style>
 
 <div class="container py-5">
@@ -78,7 +112,10 @@
 
     <form asp-action="Edit" enctype="multipart/form-data">
         <input type="hidden" asp-for="Id" />
-        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 d-none"></div>
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3"></div>
+        }
 
         <ul class="nav nav-pills mb-4 gap-2" id="serviceTab" role="tablist">
             <li class="nav-item">
@@ -89,6 +126,11 @@
             <li class="nav-item">
                 <button class="nav-link shadow-sm" data-bs-toggle="pill" data-bs-target="#seo" type="button">
                     <i class="bi bi-search me-2"></i> SEO Yapılandırması
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link shadow-sm" data-bs-toggle="pill" data-bs-target="#faq" type="button">
+                    <i class="bi bi-question-circle me-2"></i> SSS
                 </button>
             </li>
         </ul>
@@ -177,6 +219,78 @@
                     </div>
                 </div>
             </div>
+
+            <div class="tab-pane fade" id="faq">
+                <div class="card form-card p-4 p-md-5">
+                    <div class="section-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="fw-bold mb-0">Hizmete Bağlı SSS</h5>
+                            <small class="text-muted">Mevcut soruları görün ve bu hizmete yeni soru-cevap ekleyin.</small>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary rounded-pill px-4" id="addFaqButton">
+                            <i class="bi bi-plus-lg me-2"></i> SSS Ekle
+                        </button>
+                    </div>
+
+                    @if (Model.Faqs.Any())
+                    {
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-muted mb-3">Mevcut SSS</h6>
+                            <div class="d-grid gap-2">
+                                @foreach (var faq in Model.Faqs)
+                                {
+                                    <div class="faq-existing">
+                                        <input type="hidden" name="ExistingFaqIds" value="@faq.Id" />
+                                        <div class="faq-summary d-flex justify-content-between gap-3 align-items-center">
+                                            <div class="fw-bold text-dark">@faq.Question</div>
+                                            <div class="d-flex align-items-center gap-3 flex-shrink-0">
+                                                <button type="button" class="btn btn-sm btn-outline-primary rounded-circle edit-faq-toggle" title="Düzenle" aria-label="Düzenle">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </button>
+                                                <div class="form-check mb-0">
+                                                    <input class="form-check-input delete-faq-check" type="checkbox" name="DeletedFaqIds" value="@faq.Id" id="deleteFaq@faq.Id">
+                                                    <label class="form-check-label text-danger fw-bold small" for="deleteFaq@faq.Id">Sil</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row g-3 faq-edit-fields">
+                                            <div class="col-md-12">
+                                                <label class="form-label fw-bold">Soru</label>
+                                                <input type="text" name="ExistingFaqQuestions" class="form-control" value="@faq.Question" />
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label class="form-label fw-bold">Cevap</label>
+                                                <textarea name="ExistingFaqAnswers" class="form-control" rows="4">@faq.Answer</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    <div id="faqRows" class="d-grid gap-3">
+                        <div class="faq-row">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <strong class="text-dark">Yeni SSS</strong>
+                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill remove-faq">
+                                    <i class="bi bi-trash3 me-1"></i> Kaldır
+                                </button>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label fw-bold">Soru</label>
+                                    <input type="text" name="FaqQuestions" class="form-control" placeholder="Soru metni" />
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label fw-bold">Cevap</label>
+                                    <textarea name="FaqAnswers" class="form-control" rows="4" placeholder="Cevap metni"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="mt-5 d-flex justify-content-end align-items-center gap-3">
@@ -205,6 +319,48 @@
                 height: 450,
                 placeholder: "Hizmet içeriğini buraya yazın...",
                 buttons: "bold,italic,underline,strikethrough,|,ul,ol,font,fontsize,paragraph,|,image,table,link,|,align,undo,redo,source"
+            });
+        });
+
+        const faqRows = document.getElementById("faqRows");
+        const addFaqButton = document.getElementById("addFaqButton");
+
+        addFaqButton.addEventListener("click", function () {
+            const firstRow = faqRows.querySelector(".faq-row");
+            const row = firstRow.cloneNode(true);
+            row.querySelectorAll("input, textarea").forEach(function (field) {
+                field.value = "";
+            });
+            faqRows.appendChild(row);
+        });
+
+        faqRows.addEventListener("click", function (e) {
+            const removeButton = e.target.closest(".remove-faq");
+            if (!removeButton) return;
+
+            const rows = faqRows.querySelectorAll(".faq-row");
+            const row = removeButton.closest(".faq-row");
+
+            if (rows.length === 1) {
+                row.querySelectorAll("input, textarea").forEach(function (field) {
+                    field.value = "";
+                });
+                return;
+            }
+
+            row.remove();
+        });
+
+        document.querySelectorAll(".delete-faq-check").forEach(function (checkbox) {
+            checkbox.addEventListener("change", function () {
+                this.closest(".faq-existing").classList.toggle("marked-delete", this.checked);
+            });
+        });
+
+        document.querySelectorAll(".edit-faq-toggle").forEach(function (button) {
+            button.addEventListener("click", function () {
+                const card = this.closest(".faq-existing");
+                card.classList.toggle("editing");
             });
         });
     </script>

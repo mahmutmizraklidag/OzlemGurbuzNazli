@@ -37,6 +37,13 @@
         color: #495057;
         margin-bottom: 8px;
     }
+
+    .form-select {
+        border-radius: 12px;
+        padding: 12px 15px;
+        border: 1px solid #e9ecef;
+        background-color: #f8f9fa;
+    }
 </style>
 
 <div class="container py-5">
@@ -68,6 +75,14 @@
                         </div>
 
                         <div class="row g-4">
+                            <div class="col-md-12">
+                                <label asp-for="ServiceId" class="form-label fw-bold">Bağlı Hizmet</label>
+                                <select asp-for="ServiceId" class="form-select" asp-items="ViewBag.ServiceId">
+                                    <option value="">Hizmet seçiniz...</option>
+                                </select>
+                                <span asp-validation-for="ServiceId" class="text-danger small"></span>
+                            </div>
+
                             <div class="col-md-12">
                                 <label asp-for="Question" class="form-label fw-bold">Soru</label>
                                 <input asp-for="Question" class="form-control form-control-lg" placeholder="Buraya soruyu yazın..." />

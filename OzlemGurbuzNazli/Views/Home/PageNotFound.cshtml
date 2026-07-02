@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Sayfa Bulunamadı";
+    ViewData["MetaDescription"] = "Aradığınız sayfa bulunamadı.";
+    ViewData["MetaKeywords"] = "404, sayfa bulunamadı";
+}
+
+<div class="breadcumb-section">
+    <div class="breadcumb-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcumb-content">
+                        <h1 class="breadcumb-title">Sayfa Bulunamadı</h1>
+                        <ul class="breadcumb-menu">
+                            <li><a asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+                            <li><i class="fa-solid fa-chevron-right"></i></li>
+                            <li class="active">404</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="error-section section-padding fix">
+    <div class="container">
+        <div class="error-wrapper">
+            <div class="error-items text-center mx-auto">
+                <div class="not-found-code" aria-hidden="true">404</div>
+                <div class="section-title text-center">
+                    <div class="subtitle wow fadeInUp" data-wow-delay=".3s">
+                        <img src="@Url.Content("~/assets/images/shape/titleShape1_1.png")" alt="shape">
+                        Hata
+                        <img src="@Url.Content("~/assets/images/shape/titleShape1_2.png")" alt="shape">
+                    </div>
+                    <h2 class="mt-15 wow fadeInUp" data-wow-delay=".4s">Aradığınız sayfaya ulaşılamıyor.</h2>
+                </div>
+                <p class="wow fadeInUp" data-wow-delay=".5s">
+                    Girdiğiniz adres değişmiş, kaldırılmış ya da hatalı yazılmış olabilir.
+                    Ana sayfaya dönerek hizmetlerime ve iletişim bilgilerime ulaşabilirsiniz.
+                </p>
+                <div class="btn-wrapper wow fadeInUp" data-wow-delay=".6s">
+                    <a asp-controller="Home" asp-action="Index" class="theme-btn">
+                        Anasayfa <i class="fa-regular fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .error-section .error-items {
+        max-width: 760px;
+    }
+
+    .not-found-code {
+        color: rgba(194, 133, 101, 0.16);
+        font-family: "Marcellus", serif;
+        font-size: clamp(92px, 18vw, 210px);
+        font-weight: 700;
+        line-height: 0.85;
+        margin-bottom: 18px;
+    }
+
+    .error-section .error-items .btn-wrapper {
+        max-width: none;
+    }
+</style>

@@ -1,0 +1,189 @@
+﻿ <!-- Breadcumb Section  S T A R T -->
+<div class="breadcumb-section">
+    <div class="breadcumb-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcumb-content">
+                        <h1 class="breadcumb-title">İletişim</h1>
+                        <ul class="breadcumb-menu">
+                            <li><a asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+                            <li> <i class="fa-solid fa-chevron-right"></i> </li>
+                            <li class="active">İletişim</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Section    S T A R T -->
+<div class="contact-section section-padding fix">
+    <div class="container">
+        <div class="row gy-5 gx-60">
+            <div class="col-xl-7">
+                <div class="contact-form style1 img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
+                    <div class="section-title mb-3">
+                        <div class="subtitle wow fadeInUp" data-wow-delay=".5s"> İletişim </div>
+                        <h2 class="mt-15 wow fadeInUp" data-wow-delay=".3s"> Bize Ulaşın </h2>
+                    </div>
+                    <form id="contactForm" class="row gy-3 mt-n10 gx-4" asp-controller="Contact" asp-action="Send" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <div class="contact-form-alert col-12 d-none" role="alert"></div>
+                        <div class="contact-form-hp" aria-hidden="true">
+                            <label for="website">Web sitesi</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                            <input type="text" class="form-control" id="Name" name="Name" placeholder="İsim Soyisim" required>
+                        </div>
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                            <input type="email" class="form-control" id="Email" name="Email" placeholder="E-mail" required>
+                        </div>
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                            <input type="tel" class="form-control" id="Phone" name="Phone" placeholder="Telefon">
+                        </div>
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                            <input type="text" class="form-control" id="Subject" name="Subject" placeholder="Konu">
+                        </div>
+                        <div class="col-md-12 mt-3 wow fadeInUp" data-wow-delay="0.8s">
+                            <textarea id="Message" name="Message" class="form-control" placeholder="Mesajınız.." rows="6" required></textarea>
+                        </div>
+                        <div class="col-md-12 wow fadeInUp" data-wow-delay="0.85s">
+                            <label class="contact-security-label" for="securityAnswer">
+                                Güvenlik sorusu: <span id="securityQuestion">@ViewBag.SecurityQuestion</span>
+                            </label>
+                            <input type="number" class="form-control" id="securityAnswer" name="securityAnswer" placeholder="Cevabınız" required>
+                        </div>
+                        <div class="col-12 mt-40 wow fadeInUp" data-wow-delay="0.9s">
+                            <button type="submit" id="contactSubmitButton" class="theme-btn style5 w-100 rounded-0">
+                                <span>Gönder</span> <i class="fa-sharp fa-light fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-xl-5">
+                <div class="contact-content style1 wow fadeInUp" data-wow-delay=".4s">
+                    <div class="shape1"><img src="assets/images/shape/contactShape1_1.png" alt="shape"></div>
+                    <div class="section-title">
+                        <h2 class="mt-15 wow fadeInUp" data-wow-delay=".3s"> İletişim Bilgileri </h2>
+                       
+                    </div>
+                    <div class="fancy-box-wrapper">
+                        <div class="fancy-box style1">
+                            <div class="fancy-item">
+                                <div class="icon2">
+                                    <img src="assets/images/icon/phoneIcon.svg" alt="icon">
+                                </div>
+                            </div>
+                            <div class="fancy-item">
+                                <h4 class=" text-start">Telefon</h4>
+                                <p class="text-start">@DataRequestModel.SiteSetting.Phone</p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="fancy-box-wrapper">
+                    <div class="fancy-box style1">
+                        <div class="fancy-item">
+                            <div class="icon2">
+                                <img src="assets/images/icon/emailIcon.svg" alt="icon">
+                            </div>
+                        </div>
+                        <div class="fancy-item">
+                            <h4 class="text-start">E-mail</h4>
+                            <p class="text-start">@DataRequestModel.SiteSetting.Email</p>
+                        </div>
+                    </div>
+                    </div>
+                        <div class="fancy-box-wrapper">
+                    <div class="fancy-box style1">
+                        <div class="fancy-item">
+                            <div class="icon2">
+                                <img src="assets/images/icon/locationIcon.svg" alt="icon">
+                            </div>
+                        </div>
+                        <div class="fancy-item">
+                            <h4 class="text-start">Adres</h4>
+                            <p class="text-start">@DataRequestModel.SiteSetting.Address</p>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="map-section fix">
+    <div class="container">
+        <div class="map-wrapper img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
+            <iframe src="@DataRequestModel.SiteSetting.mapLink"
+                    height="569" style="border:0; width: 100%;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('contactForm');
+        if (!form) {
+            return;
+        }
+
+        const alertBox = form.querySelector('.contact-form-alert');
+        const submitButton = document.getElementById('contactSubmitButton');
+        const submitText = submitButton.querySelector('span');
+        const securityQuestion = document.getElementById('securityQuestion');
+        const securityAnswer = document.getElementById('securityAnswer');
+
+        function showMessage(type, message) {
+            alertBox.className = `contact-form-alert col-12 contact-form-alert--${type}`;
+            alertBox.innerHTML = message;
+        }
+
+        form.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitText.textContent = 'Gönderiliyor...';
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                const result = await response.json();
+
+                showMessage(result.success ? 'success' : 'error', result.message);
+
+                if (result.securityQuestion) {
+                    securityQuestion.textContent = result.securityQuestion;
+                    securityAnswer.value = '';
+                }
+
+                if (result.success) {
+                    form.reset();
+                }
+            } catch {
+                showMessage('error', 'Mesaj gönderilirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.');
+            } finally {
+                submitButton.disabled = false;
+                submitText.textContent = 'Gönder';
+            }
+        });
+    });
+</script>

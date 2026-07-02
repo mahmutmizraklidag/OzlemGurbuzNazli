@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using OzlemGurbuzNazli.Data;
+using OzlemGurbuzNazli.Entities;
+using OzlemGurbuzNazli.Models;
 using OzlemGurbuzNazli.Tools;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -30,6 +32,13 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(20);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+});
 
 var app = builder.Build();
 
@@ -41,11 +50,38 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseStatusCodePagesWithReExecute("/Home/PageNotFound");
+app.Use(async (context, next) =>
+{
+    var dbcontext =
+        context.RequestServices.GetRequiredService<DatabaseContext>();
+
+    DataRequestModel.ClearData();
+
+   
+
+    DataRequestModel.SiteSetting =
+        dbcontext.SiteSettings
+            .AsNoTracking()
+            .FirstOrDefault()
+        ?? new SiteSetting();
+
+   
+    DataRequestModel.Services =
+        dbcontext.Services
+            .AsNoTracking()
+            .ToList();
+
+   
+
+    await next();
+});
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OzlemGurbuzNazli.Data;
 using OzlemGurbuzNazli.Entities;
+using OzlemGurbuzNazli.Tools;
 using OzlemGurbuzNazli.Utils;
 using System;
 using System.Collections.Generic;
@@ -47,6 +48,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
             {
                 if (Image is not null) about.Image = await FileHelper.FileLoaderAsync(Image);
                 if (HomeImage is not null) about.HomeImage = await FileHelper.FileLoaderAsync(HomeImage);
+                ApplyAutoSeo(about);
                 _context.Add(about);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
@@ -94,6 +96,7 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
             dbAbout.Keywords = about.Keywords;
             dbAbout.MetaDescription = about.MetaDescription;
             dbAbout.MetaTitle = about.MetaTitle;
+            ApplyAutoSeo(dbAbout);
             if (Image is not null)
             {
                 if (!string.IsNullOrEmpty(dbAbout.Image))
@@ -159,6 +162,22 @@ namespace OzlemGurbuzNazli.Areas.admin.Controllers
         private bool AboutExists(int id)
         {
             return _context.Abouts.Any(e => e.Id == id);
+        }
+
+        private static void ApplyAutoSeo(About about)
+        {
+            var content = string.Join(" ", new[] { about.Description, about.HomeDescription });
+            var metadata = SeoHelper.Generate(
+                about.Title ?? about.HomeTitle ?? "Hakkımızda",
+                content,
+                new[] { about.Title, about.HomeTitle, about.Description, about.HomeDescription },
+                about.MetaTitle,
+                about.MetaDescription,
+                about.Keywords);
+
+            about.MetaTitle = metadata.Title;
+            about.MetaDescription = metadata.Description;
+            about.Keywords = metadata.Keywords;
         }
     }
 }

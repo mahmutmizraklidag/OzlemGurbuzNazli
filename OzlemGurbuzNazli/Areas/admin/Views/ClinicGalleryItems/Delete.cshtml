@@ -1,0 +1,82 @@
+@model ClinicGalleryItem
+
+@{
+    ViewData["Title"] = "Klinik Fotoğrafı Sil";
+}
+
+<style>
+    .delete-card {
+        background: #fff;
+        border-radius: 24px;
+        border: 0;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        overflow: hidden;
+    }
+    .preview-box {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid #eee;
+        background: #f8f9fa;
+    }
+    .preview-box img {
+        width: 100%;
+        max-height: 420px;
+        object-fit: cover;
+    }
+</style>
+
+<div class="container py-5" style="max-width: 900px;">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark mb-1">Galeri Fotoğrafını Sil</h2>
+        <p class="text-muted">Bu kayıt ve bağlı görsel dosyası kalıcı olarak silinecek.</p>
+    </div>
+
+    <div class="card delete-card">
+        <div class="p-4 p-md-5">
+            <div class="alert alert-danger rounded-4 d-flex align-items-center gap-3">
+                <i class="bi bi-exclamation-triangle-fill fs-3"></i>
+                <div>
+                    <strong>Bu işlem geri alınamaz.</strong>
+                    <div class="small">Silmeden önce doğru fotoğrafı seçtiğinizden emin olun.</div>
+                </div>
+            </div>
+
+            <div class="preview-box mb-4">
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="/img/@Model.Image" alt="@Model.Title" />
+                }
+                else
+                {
+                    <div class="py-5 text-center text-muted">
+                        <i class="bi bi-image fs-1 opacity-25"></i>
+                        <p class="mt-2 mb-0">Görsel yok</p>
+                    </div>
+                }
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <small class="text-muted text-uppercase fw-bold">Başlık</small>
+                    <div class="fs-5 fw-bold">@(Model.Title ?? "Başlıksız")</div>
+                </div>
+                <div class="col-md-4">
+                    <small class="text-muted text-uppercase fw-bold">Sıra</small>
+                    <div class="fs-5 fw-bold">#@Model.DisplayOrder</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-light p-4 d-flex justify-content-between align-items-center">
+            <a asp-action="Index" class="btn btn-link text-secondary text-decoration-none fw-bold">
+                <i class="bi bi-chevron-left me-1"></i> Vazgeç
+            </a>
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger rounded-pill px-5 fw-bold">
+                    <i class="bi bi-trash3 me-2"></i> Onayla ve Sil
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,184 @@
+﻿<!-- Footer Section    S T A R T -->
+<footer class="footer-section bg-title section-padding pb-0 position-relative fix">
+    <div class="footer-top section-padding pb-0">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 d-flex justify-content-center">
+                    <div class="footer-top-logo style1">
+                        <img src="@Url.Content("~/img/ozlem-logo-beyaz.png")" alt="logo-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-widgets-wrapper style1">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-4 col-lg-4 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".4s">
+                    <div class="single-footer-widget">
+                        <div class="widget-head">
+                            <h3>
+                                Hızlı Linkler <svg xmlns="http://www.w3.org/2000/svg" width="33" height="6"
+                                               viewBox="0 0 33 6" fill="none">
+                                <path d="M27.3333 3C27.3333 4.47276 28.5272 5.66667 30 5.66667C31.4728 5.66667 32.6667 4.47276 32.6667 3C32.6667 1.52724 31.4728 0.333333 30 0.333333C28.5272 0.333333 27.3333 1.52724 27.3333 3ZM0 3.5H30V2.5H0V3.5Z"
+                                      fill="white" />
+                            </svg>
+                        </h3>
+                    </div>
+                    <ul class="list-area">
+                        <li>
+                            <a asp-controller="About" asp-action="Index">
+                                Hakkımızda
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Service" asp-action="Index">
+                                Hizmetler
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Blog" asp-action="Index">
+                                Blog
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="ClinicGallery" asp-action="Index">
+                                Klinikte Biz
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Faq" asp-action="Index">
+                                SSS
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Contact" asp-action="Index">
+                                İletişim
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".6s">
+                <div class="single-footer-widget">
+                    <div class="widget-head">
+                        <h3>
+                            Bize Ulaşın <svg xmlns="http://www.w3.org/2000/svg" width="33" height="6"
+                                         viewBox="0 0 33 6" fill="none">
+                            <path d="M27.3333 3C27.3333 4.47276 28.5272 5.66667 30 5.66667C31.4728 5.66667 32.6667 4.47276 32.6667 3C32.6667 1.52724 31.4728 0.333333 30 0.333333C28.5272 0.333333 27.3333 1.52724 27.3333 3ZM0 3.5H30V2.5H0V3.5Z"
+                                  fill="white" />
+                        </svg>
+                    </h3>
+                </div>
+                <ul class="list-area">
+                    <li>
+                        <div class="title">
+                            <span class="text-theme-color me-1">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span> <span>
+                            Adres
+                        </span> <br>
+                        <span class=" info-text-style">@DataRequestModel.SiteSetting.Address</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="title">
+                        <span class="text-theme-color me-1"> <i class="fa-solid fa-phone"></i> </span>
+                        <span>
+                            Telefon
+                        </span> <br>
+
+                        <a href="tel:@DataRequestModel.SiteSetting.Phone">
+                            <span class="info-text-style">
+                                @DataRequestModel.SiteSetting.Phone
+                            </span>
+                        </a>
+
+                    </div>
+                </li>
+                <li>
+                    <div class="title">
+                        <span class="text-theme-color me-1">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span> <span>
+                        Email
+                    </span> <br>
+                    <a href="mailto:@DataRequestModel.SiteSetting.Email">
+                        <span class="info-text-style">
+                            @DataRequestModel.SiteSetting.Email
+                        </span>
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".8s">
+    <div class="single-footer-widget">
+        <div class="widget-head">
+            <h3>
+                Bizi Takip Edin <svg xmlns="http://www.w3.org/2000/svg" width="33" height="6"
+                                 viewBox="0 0 33 6" fill="none">
+                <path d="M27.3333 3C27.3333 4.47276 28.5272 5.66667 30 5.66667C31.4728 5.66667 32.6667 4.47276 32.6667 3C32.6667 1.52724 31.4728 0.333333 30 0.333333C28.5272 0.333333 27.3333 1.52724 27.3333 3ZM0 3.5H30V2.5H0V3.5Z"
+                      fill="white" />
+            </svg>
+        </h3>
+    </div>
+    <div class="footer-content">
+
+        <div class="social-icon style2 d-flex align-items-center">
+            @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.Facebook))
+            {
+                <a href="@DataRequestModel.SiteSetting.Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            }
+            @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.Twitter))
+            {
+                <a href="@DataRequestModel.SiteSetting.Twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+            }
+            @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.LinkedIn))
+            {
+                <a href="@DataRequestModel.SiteSetting.LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            }
+            @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.YouTube))
+            {
+                <a href="@DataRequestModel.SiteSetting.YouTube" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            }
+            @if (!string.IsNullOrEmpty(DataRequestModel.SiteSetting.Instagram))
+            {
+                <a href="@DataRequestModel.SiteSetting.Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            }
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="footer-bottom style1 bg-title">
+    <div class="container">
+        <div class="footer-wrapper d-flex align-items-center justify-content-between">
+            <p class="wow fadeInLeft" data-wow-delay=".3s">
+
+                © <a class="text-white" href="https://www.ideiocreative.com" target="_blank">İdeio Creative</a> 2026 | All Rights Reserved
+            </p>
+            @*  <ul class="brand-logo wow fadeInRight" data-wow-delay=".5s">
+                    <li>
+                        <a class="text-white" href="contact.html">
+                            Terms & Condition
+                        </a>
+                    </li>
+                    <li>
+                        <a class="text-white" href="contact.html">
+                            Privacy Policy
+                        </a>
+                    </li>
+                    <li>
+                        <a class="text-white" href="contact.html">
+                            Contact Us
+                        </a>
+                    </li>
+                </ul> *@
+        </div>
+    </div>
+</div>
+</footer>

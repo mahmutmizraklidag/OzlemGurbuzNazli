@@ -142,6 +142,7 @@
                 <thead>
                     <tr>
                         <th class="ps-4">Soru</th>
+                        <th>Hizmet</th>
                         <th>Cevap Özeti</th>
                         <th class="text-end pe-4">İşlemler</th>
                     </tr>
@@ -152,6 +153,11 @@
                         <tr>
                             <td class="ps-4">
                                 <div class="question-text">@item.Question</div>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3">
+                                    @(item.Service?.Title ?? "Hizmet seçilmemiş")
+                                </span>
                             </td>
                             <td>
                                 <div class="answer-preview">
